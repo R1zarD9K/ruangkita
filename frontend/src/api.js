@@ -1,5 +1,8 @@
 // Klien HTTP untuk berkomunikasi dengan backend RuangKita.
-// Alamat backend diatur lewat environment variable VITE_API_BASE_URL (lihat .env.example).
+// Alamat backend adalah konfigurasi (Twelve-Factor: Config), bukan nilai yang ditulis mati di kode.
+// Nilainya dibaca dari environment variable VITE_API_BASE_URL yang berbeda untuk tiap mode:
+//   .env.development → http://localhost:3000   (dipakai `npm run dev`)
+//   .env.production  → URL ALB/domain API      (dipakai `npm run build`)
 const BASE = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000').replace(/\/$/, '');
 
 async function request(method, path, body) {

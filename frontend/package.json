@@ -4,10 +4,15 @@
   "description": "Frontend RuangKita - Sistem Peminjaman Ruangan Kampus (React + Vite)",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22.0.0",
+    "npm": ">=10.0.0"
+  },
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "dev": "vite --mode development",
+    "build": "vite build --mode production",
+    "build:staging": "vite build --mode staging",
+    "preview": "vite preview --mode production"
   },
   "dependencies": {
     "react": "^19.2.0",

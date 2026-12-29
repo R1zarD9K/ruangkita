@@ -5,7 +5,8 @@ node_modules/
 dist/
 build/
 
-# Environment
+# Environment — berkas .env asli tidak di-commit.
+# Contoh konfigurasi yang aman di-commit: .env.example, .env.development, .env.production, .env.test
 .env
 .env.local
 .env.*.local

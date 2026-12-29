@@ -1,34 +1,33 @@
 // RuangKita REST API — Node.js + Express, data JSON tanpa database
 import express from 'express';
 import cors from 'cors';
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { db, loadDb, save, nextId, findById, nowIso, DATA_DIR } from './store.js';
+import config from './config.js';
+import logger from './logger.js';
 import {
   HttpError, STATUS, PERAN, STATUS_RUANGAN,
   requireFields, isTime, isDate, toMinutes, isEmail, pick,
 } from './utils.js';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-
-// --- muat .env sederhana (tanpa dependensi tambahan) ---
-const envFile = path.resolve(__dirname, '..', '.env');
-if (fs.existsSync(envFile)) {
-  for (const line of fs.readFileSync(envFile, 'utf8').split(/\r?\n/)) {
-    const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/);
-    if (m && process.env[m[1]] === undefined) process.env[m[1]] = m[2].replace(/^["']|["']$/g, '');
-  }
-}
-
-const PORT = Number(process.env.PORT) || 3000;
-const CORS_ORIGIN = process.env.CORS_ORIGIN || '*';
-
 loadDb();
 
 const app = express();
-app.use(express.json());
-app.use(cors({ origin: CORS_ORIGIN === '*' ? true : CORS_ORIGIN.split(',').map((s) => s.trim()) }));
+app.use(express.json({ limit: config.bodyLimit }));
+app.use(cors({ origin: config.corsOrigin === '*' ? true : config.corsOrigin.split(',').map((s) => s.trim()) }));
+
+// Log setiap permintaan (Twelve-Factor: Logs — tulis ke stdout, bukan ke file lokal)
+app.use((req, res, next) => {
+  const mulai = Date.now();
+  res.on('finish', () => {
+    logger.info('http_request', {
+      method: req.method,
+      path: req.originalUrl,
+      status: res.statusCode,
+      durasi_ms: Date.now() - mulai,
+    });
+  });
+  next();
+});
 
 // --- helper ---
 function penggunaPublik(p) {
@@ -73,10 +72,25 @@ function validasiSlot(body) {
 }
 
 // =====================================================================
-// Health check (dipakai load balancer)
+// Health check (dipakai load balancer) & info konfigurasi runtime
 // =====================================================================
 app.get('/health', (req, res) => {
-  res.json({ status: 'ok', layanan: 'ruangkita-backend', hostname: process.env.HOSTNAME || 'localhost', waktu: nowIso() });
+  res.json({ status: 'ok', layanan: config.appName, versi: config.version, hostname: process.env.HOSTNAME || 'localhost', environment: config.env, waktu: nowIso() });
+});
+
+// Info non-rahasia tentang konfigurasi yang sedang aktif (bukti prinsip Config)
+app.get('/api/info', (req, res) => {
+  res.json({
+    aplikasi: config.appName,
+    versi: config.version,
+    environment: config.env,
+    port: config.port,
+    data_dir: DATA_DIR,
+    log_level: config.logLevel,
+    cors_origin: config.corsOrigin,
+    body_limit: config.bodyLimit,
+    node: process.version,
+  });
 });
 
 // =====================================================================
@@ -409,12 +423,17 @@ app.use((err, req, res, next) => {
   const status = err.status || 500;
   const payload = { error: err.message || 'Terjadi kesalahan pada server' };
   if (err.detail) payload.detail = err.detail;
-  if (status >= 500) console.error(err);
+  if (status >= 500) logger.error('request_gagal', { pesan: err.message, stack: err.stack });
   res.status(status).json(payload);
 });
 
-app.listen(PORT, () => {
-  console.log(`[RuangKita] Backend berjalan di http://localhost:${PORT}`);
-  console.log(`[RuangKita] Data JSON dibaca dari ${DATA_DIR}`);
-  console.log(`[RuangKita] CORS origin: ${CORS_ORIGIN}`);
+app.listen(config.port, () => {
+  logger.info('server_start', {
+    port: config.port,
+    environment: config.env,
+    data_dir: DATA_DIR,
+    cors_origin: config.corsOrigin,
+    log_level: config.logLevel,
+    node: process.version,
+  });
 });

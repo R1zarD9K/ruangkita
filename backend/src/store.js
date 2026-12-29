@@ -1,13 +1,11 @@
 // Penyimpanan JSON sederhana tanpa database.
 // Data dibaca dari file JSON ke memori saat server start, lalu ditulis ulang setiap ada perubahan.
+// Lokasi folder data diatur lewat konfigurasi (DATA_DIR), bukan ditulis mati di kode.
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import config from './config.js';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DATA_DIR = process.env.DATA_DIR
-  ? path.resolve(process.cwd(), process.env.DATA_DIR)
-  : path.resolve(__dirname, '..', 'data');
+const DATA_DIR = config.dataDir;
 
 const FILES = {
   pengguna: 'pengguna.json',

@@ -6,14 +6,20 @@
   "type": "module",
   "main": "src/server.js",
   "engines": {
-    "node": ">=20"
+    "node": ">=22.0.0",
+    "npm": ">=10.0.0"
   },
   "scripts": {
-    "start": "node src/server.js",
-    "dev": "node --watch src/server.js"
+    "start": "cross-env NODE_ENV=production node src/server.js",
+    "dev": "cross-env NODE_ENV=development node --watch src/server.js",
+    "test:config": "cross-env NODE_ENV=test node src/server.js",
+    "check": "node --check src/server.js && node --check src/config.js && node --check src/store.js && node --check src/logger.js && node --check src/utils.js"
   },
   "dependencies": {
     "cors": "^2.8.5",
     "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "cross-env": "^10.1.0"
   }
 }

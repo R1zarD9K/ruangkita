@@ -41,9 +41,10 @@ Frontend dibangun dengan **React (Vite)** dan backend dengan **Node.js + Express
 ## Teknologi
 
 - **Frontend:** React 19, React Router, Vite, CSS murni (design system di `src/styles.css`)
-- **Backend:** Node.js (>= 20), Express 5, CORS
+- **Backend:** Node.js (>= 22), Express 5, CORS
 - **Data:** file JSON di `backend/data/` (`pengguna.json`, `ruangan.json`, `peminjaman.json`)
 - **Protokol:** HTTP + JSON (`http://localhost:3000/api/...`)
+- **Twelve-Factor App:** Codebase (satu repo), Dependencies (`package.json` + lockfile + `engines`), Config (environment variable per `NODE_ENV`) — lihat `docs/TWELVE-FACTOR.md`
 
 ## Struktur Proyek
 
@@ -56,9 +57,12 @@ ruangkita/
 │   │   └── peminjaman.json
 │   ├── src/
 │   │   ├── server.js          # seluruh endpoint REST + aturan bisnis
+│   │   ├── config.js          # Twelve-Factor: Config (baca environment variable per NODE_ENV)
+│   │   ├── logger.js          # log JSON ke stdout (Twelve-Factor: Logs)
 │   │   ├── store.js           # baca/tulis JSON ke memori
 │   │   └── utils.js           # validasi & error handling
-│   ├── .env.example
+│   ├── .env.example / .env.development / .env.production / .env.test
+│   ├── .nvmrc
 │   └── package.json
 ├── frontend/
 │   ├── src/
@@ -90,22 +94,21 @@ Prasyarat: **Node.js 20+** dan npm.
 ```bash
 cd backend
 npm install
-cp .env.example .env        # opsional; Windows: copy .env.example .env
-npm start                   # http://localhost:3000
+npm run dev                 # NODE_ENV=development, http://localhost:3000
+# atau: npm start           # NODE_ENV=production (memakai .env.production)
 ```
 
-Cek kesehatan: `GET http://localhost:3000/health`.
+Cek kesehatan: `GET http://localhost:3000/health`; info konfigurasi: `GET http://localhost:3000/api/info`.
 
 ### 2. Frontend
 
 ```bash
 cd frontend
 npm install
-cp .env.example .env.local  # opsional; Windows: copy .env.example .env.local
-npm run dev                 # http://localhost:5173
+npm run dev                 # mode development, http://localhost:5173
 ```
 
-Build produksi: `npm run build` (hasil di `frontend/dist`).
+Build produksi: `npm run build` (mode production, hasil di `frontend/dist`).
 
 ### Akun Demo
 
@@ -121,14 +124,24 @@ Login hanya memerlukan email + pilihan peran (simulasi sesi, belum memakai passw
 
 > Data awal berada di `backend/data/*.json` dan dapat dikembalikan kapan pun dengan mengganti file tersebut.
 
-## Environment Variables
+## Environment Variables (Twelve-Factor: Config)
 
-| File | Variable | Default | Keterangan |
-|---|---|---|---|
-| `backend/.env` | `PORT` | `3000` | Port backend Express |
-| `backend/.env` | `CORS_ORIGIN` | `*` | Origin frontend yang diizinkan (pisahkan koma) |
-| `backend/.env` | `DATA_DIR` | `./data` | Lokasi folder JSON |
-| `frontend/.env.local` | `VITE_API_BASE_URL` | `http://localhost:3000` | Alamat dasar API backend |
+Konfigurasi dibaca dari environment variable; berkas `.env` hanya untuk pengembangan lokal dan tidak di-commit.
+Contoh yang di-commit: `.env.example`, `.env.development`, `.env.production`, `.env.test`.
+Backend memilih berkas berdasarkan `NODE_ENV` dengan urutan prioritas `.env.<env>.local` → `.env.local` →
+`.env.<env>` → `.env`; environment variable sistem selalu menang. Lihat `docs/TWELVE-FACTOR.md`.
+
+| File | Variable | development | production | Keterangan |
+|---|---|---|---|---|
+| `backend/.env.<env>` | `NODE_ENV` | `development` | `production` | Lingkungan aktif (`npm run dev` / `npm start`) |
+| `backend/.env.<env>` | `PORT` | `3000` | `3000` | Port backend Express |
+| `backend/.env.<env>` | `CORS_ORIGIN` | `http://localhost:5173` | `https://ruangkita.example.com` | Origin frontend yang diizinkan (pisahkan koma) |
+| `backend/.env.<env>` | `DATA_DIR` | `./data` | `/mnt/efs/ruangkita-data` | Lokasi folder JSON (produksi: mount EFS) |
+| `backend/.env.<env>` | `LOG_LEVEL` | `debug` | `info` | Tingkat log JSON ke stdout |
+| `backend/.env.<env>` | `BODY_LIMIT` | `100kb` | `100kb` | Batas ukuran body JSON |
+| `frontend/.env.<mode>` | `VITE_API_BASE_URL` | `http://localhost:3000` | `https://api.ruangkita.example.com` | Alamat dasar API backend |
+
+Verifikasi konfigurasi yang sedang aktif: `GET http://localhost:3000/api/info`.
 
 ## API (HTTP/JSON)
 
