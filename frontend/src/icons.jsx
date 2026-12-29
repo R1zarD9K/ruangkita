@@ -1,0 +1,34 @@
+// Ikon SVG inline (tanpa dependensi eksternal)
+const base = { width: 18, height: 18, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' };
+
+export const IcCalendar = (p) => (<svg {...base} {...p}><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>);
+export const IcBuilding = (p) => (<svg {...base} {...p}><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M15 9h4a2 2 0 0 1 2 2v10M9 7h2M9 11h2M9 15h2"/></svg>);
+export const IcUsers = (p) => (<svg {...base} {...p}><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>);
+export const IcUser = (p) => (<svg {...base} {...p}><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>);
+export const IcSearch = (p) => (<svg {...base} {...p}><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>);
+export const IcPlus = (p) => (<svg {...base} {...p}><path d="M12 5v14M5 12h14"/></svg>);
+export const IcEdit = (p) => (<svg {...base} {...p}><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>);
+export const IcTrash = (p) => (<svg {...base} {...p}><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></svg>);
+export const IcCheck = (p) => (<svg {...base} {...p}><path d="M20 6 9 17l-5-5"/></svg>);
+export const IcX = (p) => (<svg {...base} {...p}><path d="M18 6 6 18M6 6l12 12"/></svg>);
+export const IcClock = (p) => (<svg {...base} {...p}><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>);
+export const IcDashboard = (p) => (<svg {...base} {...p}><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>);
+export const IcClipboard = (p) => (<svg {...base} {...p}><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 12h6M9 16h4"/></svg>);
+export const IcLogout = (p) => (<svg {...base} {...p}><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>);
+export const IcInfo = (p) => (<svg {...base} {...p}><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>);
+export const IcAlert = (p) => (<svg {...base} {...p}><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></svg>);
+export const IcArrowLeft = (p) => (<svg {...base} {...p}><path d="M19 12H5M12 19l-7-7 7-7"/></svg>);
+export const IcMonitor = (p) => (<svg {...base} {...p}><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>);
+export const IcWifi = (p) => (<svg {...base} {...p}><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>);
+export const IcVolume = (p) => (<svg {...base} {...p}><path d="M11 5 6 9H2v6h4l5 4V5ZM15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>);
+export const IcSnow = (p) => (<svg {...base} {...p}><path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M19.07 4.93 4.93 19.07M12 6l-2 2M12 6l2 2M12 18l-2-2M12 18l2-2M6 12l2-2M6 12l2 2M18 12l-2-2M18 12l-2 2"/></svg>);
+export const IcTv = (p) => (<svg {...base} {...p}><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>);
+export const IcPc = (p) => (<svg {...base} {...p}><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M6 8h4M6 11h6"/></svg>);
+export const IcBoard = (p) => (<svg {...base} {...p}><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 21l5-4 5 4"/></svg>);
+export const IcFilter = (p) => (<svg {...base} {...p}><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3Z"/></svg>);
+export const IcChevronRight = (p) => (<svg {...base} {...p}><path d="m9 18 6-6-6-6"/></svg>);
+export const IcMail = (p) => (<svg {...base} {...p}><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>);
+export const IcPhone = (p) => (<svg {...base} {...p}><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>);
+export const IcBadge = (p) => (<svg {...base} {...p}><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h4M7 13h6M17 9h.01M17 13h.01"/></svg>);
+export const IcCheckCircle = (p) => (<svg {...base} {...p}><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>);
+export const IcXCircle = (p) => (<svg {...base} {...p}><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg>);

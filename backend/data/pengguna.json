@@ -1,0 +1,47 @@
+[
+  {
+    "id_pengguna": "USR-001",
+    "nama": "Admin Sarana",
+    "email": "admin@telkomuniversity.ac.id",
+    "nim_nip": "198001012005011001",
+    "no_hp": "081200000001",
+    "peran": "admin",
+    "status_aktif": true
+  },
+  {
+    "id_pengguna": "USR-002",
+    "nama": "Rani Putri",
+    "email": "rani.putri@student.telkomuniversity.ac.id",
+    "nim_nip": "1301214001",
+    "no_hp": "081234567801",
+    "peran": "pengguna",
+    "status_aktif": true
+  },
+  {
+    "id_pengguna": "USR-003",
+    "nama": "Dimas Aryo",
+    "email": "dimas.aryo@student.telkomuniversity.ac.id",
+    "nim_nip": "1301214002",
+    "no_hp": "081234567802",
+    "peran": "pengguna",
+    "status_aktif": true
+  },
+  {
+    "id_pengguna": "USR-004",
+    "nama": "Sinta Maharani",
+    "email": "sinta.maharani@student.telkomuniversity.ac.id",
+    "nim_nip": "1301214003",
+    "no_hp": "081234567803",
+    "peran": "pengguna",
+    "status_aktif": true
+  },
+  {
+    "id_pengguna": "USR-005",
+    "nama": "Budi Santoso",
+    "email": "budi.santoso@telkomuniversity.ac.id",
+    "nim_nip": "197805102003121002",
+    "no_hp": "081234567805",
+    "peran": "pengguna",
+    "status_aktif": true
+  }
+]

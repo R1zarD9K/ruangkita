@@ -1,0 +1,62 @@
+[
+  {
+    "id_ruangan": "RKG-001",
+    "kode": "GKU-301",
+    "nama": "Ruang Kuliah GKU 3.01",
+    "gedung": "GKU",
+    "lantai": 3,
+    "kapasitas": 40,
+    "fasilitas": ["Proyektor", "AC", "Papan Tulis"],
+    "status": "tersedia"
+  },
+  {
+    "id_ruangan": "RKG-002",
+    "kode": "TULT-204",
+    "nama": "Lab Jaringan TULT 2.04",
+    "gedung": "TULT",
+    "lantai": 2,
+    "kapasitas": 30,
+    "fasilitas": ["PC Lab", "Proyektor", "AC"],
+    "status": "tersedia"
+  },
+  {
+    "id_ruangan": "RKG-003",
+    "kode": "GKU-502",
+    "nama": "Ruang Rapat GKU 5.02",
+    "gedung": "GKU",
+    "lantai": 5,
+    "kapasitas": 20,
+    "fasilitas": ["TV", "AC"],
+    "status": "nonaktif"
+  },
+  {
+    "id_ruangan": "RKG-004",
+    "kode": "TUK-101",
+    "nama": "Aula TUK 1.01",
+    "gedung": "TUK",
+    "lantai": 1,
+    "kapasitas": 120,
+    "fasilitas": ["Sound System", "Proyektor", "AC"],
+    "status": "tersedia"
+  },
+  {
+    "id_ruangan": "RKG-005",
+    "kode": "TULT-101",
+    "nama": "Lab Basis Data TULT 1.01",
+    "gedung": "TULT",
+    "lantai": 1,
+    "kapasitas": 35,
+    "fasilitas": ["PC Lab", "AC"],
+    "status": "tersedia"
+  },
+  {
+    "id_ruangan": "RKG-006",
+    "kode": "GKU-201",
+    "nama": "Ruang Kuliah GKU 2.01",
+    "gedung": "GKU",
+    "lantai": 2,
+    "kapasitas": 45,
+    "fasilitas": ["Proyektor", "AC"],
+    "status": "tersedia"
+  }
+]
