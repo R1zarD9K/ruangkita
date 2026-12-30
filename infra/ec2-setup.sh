@@ -22,6 +22,7 @@ sudo apt-get install -y nginx curl ca-certificates gnupg
 curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
 sudo apt-get install -y nodejs
 sudo systemctl enable --now nginx
+NGINX_VERSION="$(/usr/sbin/nginx -v 2>&1)"
 
 echo "== [3/4] Deploy halaman uji RuangKita =="
 HOST="$(hostname -f)"
@@ -32,7 +33,7 @@ sudo tee /var/www/html/index.html > /dev/null <<EOF
 <body style="font-family:Segoe UI,Arial,sans-serif;padding:40px;color:#0f172a">
   <h1 style="color:#1e3a5f">Hello from RuangKita on EC2</h1>
   <p>Instance: <b>${HOST}</b></p>
-  <p>Node.js: $(node -v) &middot; Nginx: $(nginx -v 2>&1)</p>
+  <p>Node.js: $(node -v) &middot; Nginx: ${NGINX_VERSION#nginx version: }</p>
   <p>Halaman ini dihasilkan oleh script bash <code>ec2-setup.sh</code>.</p>
 </body>
 </html>
